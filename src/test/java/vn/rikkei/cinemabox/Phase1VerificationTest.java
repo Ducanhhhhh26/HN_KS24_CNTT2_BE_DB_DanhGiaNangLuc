@@ -78,10 +78,10 @@ class Phase1VerificationTest {
 
         // F3: Phim bán chạy (>= 2 lượt CONFIRMED)
         List<Map<String, Object>> f3 = jdbcTemplate.queryForList(readSql("fresher/f3_phim_ban_chay.sql"));
-        assertEquals(List.of("Hành Tinh Cát Đỏ", "Biệt Đội Sấm Sét", "Nụ Cười Mùa Thu"),
+        assertEquals(List.of("Biệt Đội Sấm Sét", "Hành Tinh Cát Đỏ", "Nụ Cười Mùa Thu"),
                 f3.stream().map(r -> (String) r.get("title")).toList());
-        assertEquals(8L, ((Number) f3.get(0).get("tong_ve")).longValue());
-        assertEquals(2L, ((Number) f3.get(0).get("so_luot_dat")).longValue());
+        assertEquals(9L, ((Number) f3.get(0).get("tong_ve")).longValue());
+        assertEquals(3L, ((Number) f3.get(0).get("so_luot_dat")).longValue());
 
         // F1: CREATE TABLE promotions & test ràng buộc
         jdbcTemplate.execute("DROP TABLE IF EXISTS promotions");
